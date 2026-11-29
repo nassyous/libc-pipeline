@@ -1,0 +1,13 @@
+name: my_calloc
+prototype: "void *my_calloc(size_t nmemb, size_t size);"
+description: >
+  Alloue avec malloc une zone de nmemb éléments de size octets chacun, dont tous
+  les octets sont mis à 0, et renvoie un pointeur dessus. Renvoie NULL si
+  l'allocation échoue ou si nmemb * size dépasse SIZE_MAX (overflow) : dans ce
+  cas, malloc ne doit pas être appelé avec une taille fausse.
+  Le résultat pour nmemb ou size == 0 dépend de l'implémentation et n'a pas à
+  être géré.
+includes: [stdlib.h, stdint.h]
+allowed_functions: [malloc]
+reference: calloc
+test_file: tests/test_calloc.c

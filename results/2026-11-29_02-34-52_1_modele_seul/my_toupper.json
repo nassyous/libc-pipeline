@@ -1,0 +1,27 @@
+{
+  "function": "my_toupper",
+  "started_at": "2026-11-29T02:36:08",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "int\tmy_toupper(int c)\n{\n\tif (c >= 'a' && c <= 'z')\n\t\treturn (c - 32);\n\treturn (c);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_toupper.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] c de -1 à 255 ✅",
+        "feedback": null
+      },
+      "duration": 1.0
+    }
+  ]
+}

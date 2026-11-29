@@ -1,0 +1,12 @@
+name: my_strncmp
+prototype: "int my_strncmp(const char *s1, const char *s2, size_t n);"
+description: >
+  Compare au plus n caractères des chaînes s1 et s2, en s'arrêtant au premier
+  '\0'. Renvoie un entier négatif, nul ou positif selon que s1 est inférieure,
+  égale ou supérieure à s2. Les caractères sont comparés en unsigned char.
+  Seul le signe du résultat compte. Si n vaut 0, renvoie 0.
+  Le comportement avec s1 ou s2 == NULL est indéfini et n'a pas à être géré.
+includes: [stddef.h]
+allowed_functions: []
+reference: strncmp
+test_file: tests/test_strncmp.c

@@ -1,0 +1,27 @@
+{
+  "function": "my_strchr",
+  "started_at": "2026-11-29T02:35:52",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nchar *my_strchr(const char *s, int c)\n{\n\twhile (*s != '\\0')\n\t{\n\t\tif (*s == (char)c)\n\t\t\treturn ((char *)s);\n\t\ts++;\n\t}\n\tif (c == '\\0')\n\t\treturn ((char *)s);\n\treturn (NULL);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_strchr.c: Error!\nError: SPACE_BEFORE_FUNC    (line:  15, col:   5):\tFound space when expecting tab before function name\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 3 (`SPACE_BEFORE_FUNC`) : espace avant le nom de la fonction → tabulation.\n\nSortie brute de la norminette :\n```\nError: SPACE_BEFORE_FUNC    (line:   3, col:   5):\tFound space when expecting tab before function name\n```"
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅",
+        "feedback": null
+      },
+      "duration": 2.2
+    }
+  ]
+}

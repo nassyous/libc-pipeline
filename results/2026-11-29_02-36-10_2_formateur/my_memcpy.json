@@ -1,0 +1,27 @@
+{
+  "function": "my_memcpy",
+  "started_at": "2026-11-29T02:36:22",
+  "max_attempts": 1,
+  "format": true,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nvoid\t*my_memcpy(void *dest, const void *src, size_t n)\n{\n\tconst char\t*s = (const char *)src;\n\tchar\t\t*d;\n\n\td = (char *)dest;\n\twhile (n--)\n\t\t*d++ = *s++;\n\treturn (dest);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_memcpy.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅",
+        "feedback": null
+      },
+      "duration": 1.5
+    }
+  ]
+}

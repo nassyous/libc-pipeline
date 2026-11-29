@@ -1,0 +1,27 @@
+{
+  "function": "my_strchr",
+  "started_at": "2026-11-29T02:36:30",
+  "max_attempts": 1,
+  "format": true,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nchar\t*my_strchr(const char *s, int c)\n{\n\twhile (*s != '\\0')\n\t{\n\t\tif (*s == (char)c)\n\t\t\treturn ((char *)s);\n\t\ts++;\n\t}\n\tif (c == '\\0')\n\t\treturn ((char *)s);\n\treturn (NULL);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_strchr.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅",
+        "feedback": null
+      },
+      "duration": 1.6
+    }
+  ]
+}

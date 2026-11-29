@@ -1,0 +1,27 @@
+{
+  "function": "my_strlcpy",
+  "started_at": "2026-11-29T02:36:34",
+  "max_attempts": 1,
+  "format": true,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nsize_t\tmy_strlcpy(char *dst, const char *src, size_t size)\n{\n\tsize_t\ti;\n\n\ti = 0;\n\tif (size > 0)\n\t{\n\t\twhile (src[i] != '\\0' && i < size - 1)\n\t\t{\n\t\t\tdst[i] = src[i];\n\t\t\ti++;\n\t\t}\n\t\tdst[i] = '\\0';\n\t}\n\treturn (i + (src[i] != '\\0'));\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_strlcpy.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": false,
+        "stage": "tests",
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[FAIL] test 3 ❌ : src=\"hello\" size=1 : retour expected=5 got=1\n[FAIL] test 4 ❌ : src=\"hello\" size=0 : retour expected=5 got=1\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[FAIL] fuzz 0 ❌ : src=\"ynhkslwfnkzh\" size=4 : retour expected=12 got=4\n[FAIL] fuzz 1 ❌ : src=\"ucgerx\" size=2 : retour expected=6 got=2\n[FAIL] fuzz 2 ❌ : src=\"htfjgvmftks\" size=0 : retour expected=11 got=1\n[FAIL] fuzz 4 ❌ : src=\"palyvtjbqvjjidneqczi\" size=10 : retour expected=20 got=10\n[FAIL] fuzz 15 ❌ : src=\"ndmozaoombknnhfczn\" size=6 : retour expected=18 got=6",
+        "feedback": "## Erreurs de test (étape : tests)\n\nCause : La fonction `my_strlcpy` retourne le nombre de caractères qui ont été copiés, y compris le caractère nul, mais elle ne gère pas correctement le cas où la taille est nulle.\n\nCorrection : Ajoutez une condition pour retourner 0 si la taille est nulle.\n\n```c\nreturn (size == 0) ? 0 : i + (src[i] != '\\0');\n```\n\nSortie brute :\n```\n[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[FAIL] test 3 ❌ : src=\"hello\" size=1 : retour expected=5 got=1\n[FAIL] test 4 ❌ : src=\"hello\" size=0 : retour expected=5 got=1\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[FAIL] fuzz 0 ❌ : src=\"ynhkslwfnkzh\" size=4 : retour expected=12 got=4\n[FAIL] fuzz 1 ❌ : src=\"ucgerx\" size=2 : retour expected=6 got=2\n[FAIL] fuzz 2 ❌ : src=\"htfjgvmftks\" size=0 : retour expected=11 got=1\n[FAIL] fuzz 4 ❌ : src=\"palyvtjbqvjjidneqczi\" size=10 : retour expected=20 got=10\n[FAIL] fuzz 15 ❌ : src=\"ndmozaoombknnhfczn\" size=6 : retour expected=18 got=6\n```"
+      },
+      "duration": 4.4
+    }
+  ]
+}

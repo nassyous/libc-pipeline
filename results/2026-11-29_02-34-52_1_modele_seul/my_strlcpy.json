@@ -1,0 +1,27 @@
+{
+  "function": "my_strlcpy",
+  "started_at": "2026-11-29T02:35:57",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nsize_t my_strlcpy(char *dst, const char *src, size_t size)\n{\n\tsize_t i;\n\n\ti = 0;\n\tif (size > 0)\n\t{\n\t\twhile (src[i] != '\\0' && i < size - 1)\n\t\t{\n\t\t\tdst[i] = src[i];\n\t\t\ti++;\n\t\t}\n\t\tdst[i] = '\\0';\n\t}\n\treturn (i + (src[i] != '\\0'));\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_strlcpy.c: Error!\nError: SPACE_BEFORE_FUNC    (line:  15, col:   7):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:  17, col:  11):\tFound space when expecting tab\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 3 (`SPACE_BEFORE_FUNC`) : espace avant le nom de la fonction → tabulation.\n- Ligne 5 (`SPACE_REPLACE_TAB`) : espace entre le type et le nom de la variable → tabulation.\n\nSortie brute de la norminette :\n```\nError: SPACE_BEFORE_FUNC    (line:   3, col:   7):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:   5, col:  11):\tFound space when expecting tab\n```"
+      },
+      "tests": {
+        "passed": false,
+        "stage": "tests",
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[FAIL] test 3 ❌ : src=\"hello\" size=1 : retour expected=5 got=1\n[FAIL] test 4 ❌ : src=\"hello\" size=0 : retour expected=5 got=1\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[FAIL] fuzz 0 ❌ : src=\"ynhkslwfnkzh\" size=4 : retour expected=12 got=4\n[FAIL] fuzz 1 ❌ : src=\"ucgerx\" size=2 : retour expected=6 got=2\n[FAIL] fuzz 2 ❌ : src=\"htfjgvmftks\" size=0 : retour expected=11 got=1\n[FAIL] fuzz 4 ❌ : src=\"palyvtjbqvjjidneqczi\" size=10 : retour expected=20 got=10\n[FAIL] fuzz 15 ❌ : src=\"ndmozaoombknnhfczn\" size=6 : retour expected=18 got=6",
+        "feedback": "## Erreurs de test (étape : tests)\n\nCause : La fonction `my_strlcpy` retourne le nombre de caractères qui ont été copiés, y compris le caractère nul, mais elle ne gère pas correctement le cas où la taille de la destination est nulle.\n\nCorrection : Ajoutez une condition pour vérifier si la taille de la destination est nulle et retournez immédiatement la longueur de la chaîne source.\n\n```c\nreturn (src[i] != '\\0') ? i + 1 : 0;\n```\n\nSortie brute :\n```\n[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[FAIL] test 3 ❌ : src=\"hello\" size=1 : retour expected=5 got=1\n[FAIL] test 4 ❌ : src=\"hello\" size=0 : retour expected=5 got=1\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[FAIL] fuzz 0 ❌ : src=\"ynhkslwfnkzh\" size=4 : retour expected=12 got=4\n[FAIL] fuzz 1 ❌ : src=\"ucgerx\" size=2 : retour expected=6 got=2\n[FAIL] fuzz 2 ❌ : src=\"htfjgvmftks\" size=0 : retour expected=11 got=1\n[FAIL] fuzz 4 ❌ : src=\"palyvtjbqvjjidneqczi\" size=10 : retour expected=20 got=10\n[FAIL] fuzz 15 ❌ : src=\"ndmozaoombknnhfczn\" size=6 : retour expected=18 got=6\n```"
+      },
+      "duration": 5.7
+    }
+  ]
+}

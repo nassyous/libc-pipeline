@@ -1,0 +1,10 @@
+name: my_toupper
+prototype: "int my_toupper(int c);"
+description: >
+  Si c est une lettre minuscule (de 'a' à 'z'), renvoie la majuscule
+  correspondante. Sinon, renvoie c inchangé (EOF compris). c est soit EOF (-1),
+  soit une valeur de 0 à 255 : les autres valeurs sont un comportement indéfini.
+includes: []
+allowed_functions: []
+reference: toupper
+test_file: tests/test_toupper.c

@@ -1,0 +1,12 @@
+name: my_strlcpy
+prototype: "size_t my_strlcpy(char *dst, const char *src, size_t size);"
+description: >
+  Copie la chaîne src dans dst, en écrivant au plus size - 1 caractères suivis
+  d'un '\0' final. Si size vaut 0, dst n'est pas modifié. Renvoie toujours la
+  longueur de src (pas le nombre de caractères copiés), ce qui permet de
+  détecter une troncature. Les zones ne se chevauchent pas. Le comportement
+  avec dst ou src == NULL est indéfini et n'a pas à être géré.
+includes: [stddef.h]
+allowed_functions: []
+reference: strlcpy
+test_file: tests/test_strlcpy.c

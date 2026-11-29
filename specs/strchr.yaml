@@ -1,0 +1,11 @@
+name: my_strchr
+prototype: "char *my_strchr(const char *s, int c);"
+description: >
+  Renvoie un pointeur sur la première occurrence du caractère c (converti en char)
+  dans la chaîne s, ou NULL si c n'apparaît pas. Le '\0' final fait partie de la
+  chaîne : si c vaut '\0', renvoie un pointeur sur le '\0' final.
+  Le comportement avec s == NULL est indéfini et n'a pas à être géré.
+includes: [stddef.h]
+allowed_functions: []
+reference: strchr
+test_file: tests/test_strchr.c

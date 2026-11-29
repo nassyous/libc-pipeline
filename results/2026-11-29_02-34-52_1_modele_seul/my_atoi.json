@@ -1,0 +1,27 @@
+{
+  "function": "my_atoi",
+  "started_at": "2026-11-29T02:34:52",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "int my_atoi(const char *nptr)\n{\n\tint sign = 1;\n\tint result = 0;\n\twhile (*nptr == ' ' || *nptr == '\\t' || *nptr == '\\n' || *nptr == '\\v' || *nptr == '\\f' || *nptr == '\\r')\n\t\tnptr++;\n\tif (*nptr == '-' || *nptr == '+')\n\t{\n\t\tif (*nptr == '-')\n\t\t\tsign = -1;\n\t\tnptr++;\n\t}\n\twhile (*nptr >= '0' && *nptr <= '9')\n\t{\n\t\tresult = result * 10 + (*nptr - '0');\n\t\tnptr++;\n\t}\n\treturn (result * sign);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_atoi.c: Error!\nError: SPACE_BEFORE_FUNC    (line:  13, col:   4):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:  15, col:   8):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:  15, col:  14):\tDeclaration and assignation on a single line\nError: SPACE_REPLACE_TAB    (line:  16, col:   8):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:  16, col:  16):\tDeclaration and assignation on a single line\nError: NL_AFTER_VAR_DECL    (line:  17, col:   1):\tVariable declarations must be followed by a newline\nError: LINE_TOO_LONG        (line:  17, col:  84):\tline too long\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 1 (`SPACE_BEFORE_FUNC`) : espace avant le nom de la fonction → tabulation.\n- Ligne 3 (`DECL_ASSIGN_LINE`) : déclaration et affectation sur la même ligne → déclarer `int sign;` puis écrire `sign = 1;` après la ligne vide qui suit les déclarations.\n- Ligne 3 (`SPACE_REPLACE_TAB`) : espace entre le type et le nom de la variable → tabulation.\n- Ligne 4 (`DECL_ASSIGN_LINE`) : déclaration et affectation sur la même ligne → déclarer `int result;` puis écrire `result = 0;` après la ligne vide qui suit les déclarations.\n- Ligne 4 (`SPACE_REPLACE_TAB`) : espace entre le type et le nom de la variable → tabulation.\n- Ligne 5 (`NL_AFTER_VAR_DECL`) : une ligne vide après les déclarations → supprimer la ligne vide.\n- Ligne 5 (`LINE_TOO_LONG`) : ligne trop longue → couper la ligne en plusieurs lignes respectant les règles d'indentation.\n\nSortie brute de la norminette :\n```\nError: SPACE_BEFORE_FUNC    (line:   1, col:   4):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:   3, col:   8):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:   3, col:  14):\tDeclaration and assignation on a single line\nError: SPACE_REPLACE_TAB    (line:   4, col:   8):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:   4, col:  16):\tDeclaration and assignation on a single line\nError: NL_AFTER_VAR_DECL    (line:   5, col:   1):\tVariable declarations must be followed by a newline\nError: LINE_TOO_LONG        (line:   5, col:  84):\tline too long\n```"
+      },
+      "tests": {
+        "passed": false,
+        "stage": "tests",
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:27:10: runtime error: signed integer overflow: 2147483640 + 8 cannot be represented in type 'int'",
+        "feedback": "## Erreurs de test (étape : tests)\n\nCause : La fonction `my_atoi` ne gère pas correctement les overflow des entiers. Lorsque le nombre dépasse `INT_MAX` ou `INT_MIN`, la fonction retourne une valeur incorrecte en raison d'un dépassement arithmétique.\n\nCorrection : Ajoutez une vérification pour éviter les overflow en utilisant une condition avant de multiplier `result` par 10 et d'ajouter la nouvelle valeur.\n\n```c\nresult = result * 10 + (*nptr - '0');\nif (result / 10 != (result - (*nptr - '0')) / 10) {\n    // Gérer l'overflow\n    return (sign == 1) ? INT_MAX : INT_MIN;\n}\n```\n\nSortie brute :\n```\n[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\nmy_atoi.c:15:10: runtime error: signed integer overflow: 2147483640 + 8 cannot be represented in type 'int'\n```"
+      },
+      "duration": 16.6
+    }
+  ]
+}

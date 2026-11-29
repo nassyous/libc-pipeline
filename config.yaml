@@ -1,0 +1,31 @@
+ollama:
+  host: http://localhost:11434
+  seed: 42          # null pour des réponses non reproductibles
+
+agents:
+  coder:            # agent 1 : écrit la fonction
+    model: qwen2.5-coder:7b
+    temperature: 0.2
+    prompt: prompts/coder.md
+  norm_reviewer:    # agent 2 : traduit la sortie de la norminette en correction
+    model: qwen2.5-coder:7b
+    temperature: 0.1
+    prompt: prompts/norm_reviewer.md
+  test_reviewer:    # agent 3 : traduit les résultats des tests en correction
+    model: qwen2.5-coder:7b
+    temperature: 0.1
+    prompt: prompts/test_reviewer.md
+
+pipeline:
+  max_attempts: 5   # par fonction, remplaçable dans la spec
+  format: true      # c_formatter_42 avant la norminette
+
+tester:
+  timeout: 5        # secondes, par exécution du binaire de test
+
+paths:
+  specs: specs
+  tests: tests
+  workspace: workspace
+  build: workspace/build
+  results: results

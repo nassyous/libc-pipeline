@@ -1,0 +1,11 @@
+name: my_memmove
+prototype: "void *my_memmove(void *dest, const void *src, size_t n);"
+description: >
+  Copie n octets de la zone src vers la zone dest. Contrairement à memcpy,
+  les zones peuvent se chevaucher : le résultat doit être le même que si src
+  était d'abord copiée dans un buffer temporaire. Renvoie dest.
+  Si n vaut 0, rien n'est copié.
+includes: [stddef.h]
+allowed_functions: []
+reference: memmove
+test_file: tests/test_memmove.c

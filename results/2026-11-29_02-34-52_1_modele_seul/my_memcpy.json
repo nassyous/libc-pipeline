@@ -1,0 +1,27 @@
+{
+  "function": "my_memcpy",
+  "started_at": "2026-11-29T02:35:32",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nvoid *my_memcpy(void *dest, const void *src, size_t n)\n{\n    const char *s = (const char *)src;\n    char *d = (char *)dest;\n    while (n--)\n        *d++ = *s++;\n    return dest;\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_memcpy.c: Error!\nError: SPACE_BEFORE_FUNC    (line:  15, col:   5):\tFound space when expecting tab before function name\nError: TOO_FEW_TAB          (line:  17, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:  17, col:   5):\tFound space when expecting tab\nError: SPACE_REPLACE_TAB    (line:  17, col:  15):\tFound space when expecting tab\nError: TOO_FEW_TAB          (line:  18, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:  18, col:   5):\tFound space when expecting tab\nError: SPACE_REPLACE_TAB    (line:  18, col:   9):\tFound space when expecting tab\nError: MISALIGNED_VAR_DECL  (line:  18, col:  10):\tMisaligned variable declaration\nError: DECL_ASSIGN_LINE     (line:  18, col:  13):\tDeclaration and assignation on a single line\nError: NL_AFTER_VAR_DECL    (line:  19, col:   1):\tVariable declarations must be followed by a newline\nError: TOO_FEW_TAB          (line:  19, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:  19, col:   5):\tFound space when expecting tab\nError: TOO_FEW_TAB          (line:  20, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:  20, col:   9):\tFound space when expecting tab\nError: TOO_FEW_TAB          (line:  21, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:  21, col:   5):\tFound space when expecting tab\nError: RETURN_PARENTHESIS   (line:  21, col:  12):\tReturn value must be in parenthesis\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 3 (`SPACE_BEFORE_FUNC`) : espace avant le nom de la fonction → tabulation.\n- Ligne 5 (`TOO_FEW_TAB`) : manque de tabulations pour le niveau d'indentation → ajouter une tabulation.\n- Ligne 5 (`SPACE_REPLACE_TAB`) : espace au lieu de tabulation → tabulation.\n- Ligne 5 (`SPACE_REPLACE_TAB`) : espace au lieu de tabulation → tabulation.\n- Ligne 6 (`TOO_FEW_TAB`) : manque de tabulations pour le niveau d'indentation → ajouter une tabulation.\n- Ligne 6 (`SPACE_REPLACE_TAB`) : espace au lieu de tabulation → tabulation.\n- Ligne 6 (`SPACE_REPLACE_TAB`) : espace au lieu de tabulation → tabulation.\n- Ligne 6 (`MISALIGNED_VAR_DECL`) : déclaration de variable mal alignée → aligner avec les autres déclarations.\n- Ligne 6 (`DECL_ASSIGN_LINE`) : déclaration et affectation sur une seule ligne → déclarer `char *d;` sur une ligne séparée, puis affecter `d = (char *)dest;` sur une ligne suivante.\n- Ligne 7 (`NL_AFTER_VAR_DECL`) : ligne vide après les déclarations → supprimer la ligne vide.\n- Ligne 7 (`TOO_FEW_TAB`) : manque de tabulations pour le niveau d'indentation → ajouter une tabulation.\n- Ligne 7 (`SPACE_REPLACE_TAB`) : espace au lieu de tabulation → tabulation.\n- Ligne 8 (`TOO_FEW_TAB`) : manque de tabulations pour le niveau d'indentation → ajouter une tabulation.\n- Ligne 8 (`SPACE_REPLACE_TAB`) : espace au lieu de tabulation → tabulation.\n- Ligne 9 (`TOO_FEW_TAB`) : manque de tabulations pour le niveau d'indentation → ajouter une tabulation.\n- Ligne 9 (`SPACE_REPLACE_TAB`) : espace au lieu de tabulation → tabulation.\n- Ligne 9 (`RETURN_PARENTHESIS`) : retour avec parenthèses → retour sans parenthèses.\n\nSortie brute de la norminette :\n```\nError: SPACE_BEFORE_FUNC    (line:   3, col:   5):\tFound space when expecting tab before function name\nError: TOO_FEW_TAB          (line:   5, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:   5, col:   5):\tFound space when expecting tab\nError: SPACE_REPLACE_TAB    (line:   5, col:  15):\tFound space when expecting tab\nError: TOO_FEW_TAB          (line:   6, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:   6, col:   5):\tFound space when expecting tab\nError: SPACE_REPLACE_TAB    (line:   6, col:   9):\tFound space when expecting tab\nError: MISALIGNED_VAR_DECL  (line:   6, col:  10):\tMisaligned variable declaration\nError: DECL_ASSIGN_LINE     (line:   6, col:  13):\tDeclaration and assignation on a single line\nError: NL_AFTER_VAR_DECL    (line:   7, col:   1):\tVariable declarations must be followed by a newline\nError: TOO_FEW_TAB          (line:   7, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:   7, col:   5):\tFound space when expecting tab\nError: TOO_FEW_TAB          (line:   8, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:   8, col:   9):\tFound space when expecting tab\nError: TOO_FEW_TAB          (line:   9, col:   1):\tMissing tabs for indent level\nError: SPACE_REPLACE_TAB    (line:   9, col:   5):\tFound space when expecting tab\nError: RETURN_PARENTHESIS   (line:   9, col:  12):\tReturn value must be in parenthesis\n```"
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅",
+        "feedback": null
+      },
+      "duration": 10.6
+    }
+  ]
+}

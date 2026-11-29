@@ -1,0 +1,27 @@
+{
+  "function": "my_atoi",
+  "started_at": "2026-11-29T02:36:10",
+  "max_attempts": 1,
+  "format": true,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "int\tmy_atoi(const char *nptr)\n{\n\tint\tsign;\n\tint\tresult;\n\n\tsign = 1;\n\tresult = 0;\n\twhile (*nptr == ' ' || *nptr == '\\t' || *nptr == '\\n' || *nptr == '\\v'\n\t\t|| *nptr == '\\f' || *nptr == '\\r')\n\t\tnptr++;\n\tif (*nptr == '-' || *nptr == '+')\n\t{\n\t\tif (*nptr == '-')\n\t\t\tsign = -1;\n\t\tnptr++;\n\t}\n\twhile (*nptr >= '0' && *nptr <= '9')\n\t{\n\t\tresult = result * 10 + (*nptr - '0');\n\t\tnptr++;\n\t}\n\treturn (result * sign);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_atoi.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": false,
+        "stage": "tests",
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:31:10: runtime error: signed integer overflow: 2147483640 + 8 cannot be represented in type 'int'",
+        "feedback": "## Erreurs de test (étape : tests)\n\nCause : La fonction `my_atoi` ne gère pas correctement les overflow des entiers. Lorsque la valeur dépasse `INT_MAX` ou `INT_MIN`, le résultat est incorrect.\n\nCorrection : Ajouter une vérification pour éviter les overflow.\n\n```c\nresult = result * 10 + (*nptr - '0');\nif (result / 10 != (result - (*nptr - '0')) / 10) {\n    return sign == 1 ? INT_MAX : INT_MIN;\n}\n```\n\nSortie brute :\n```\n[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\nmy_atoi.c:19:10: runtime error: signed integer overflow: 2147483640 + 8 cannot be represented in type 'int'\n```"
+      },
+      "duration": 5.7
+    }
+  ]
+}

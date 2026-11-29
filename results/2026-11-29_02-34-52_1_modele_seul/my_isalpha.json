@@ -1,0 +1,27 @@
+{
+  "function": "my_isalpha",
+  "started_at": "2026-11-29T02:35:30",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "int\tmy_isalpha(int c)\n{\n\tif ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))\n\t\treturn (1);\n\treturn (0);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_isalpha.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] c de -1 à 255 ✅",
+        "feedback": null
+      },
+      "duration": 1.2
+    }
+  ]
+}

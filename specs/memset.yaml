@@ -1,0 +1,10 @@
+name: my_memset
+prototype: "void *my_memset(void *s, int c, size_t n);"
+description: >
+  Remplit les n premiers octets de la zone pointée par s avec l'octet c
+  (converti en unsigned char). Renvoie s. Si n vaut 0, rien n'est écrit.
+  Le comportement avec s == NULL et n > 0 est indéfini et n'a pas à être géré.
+includes: [stddef.h]
+allowed_functions: []
+reference: memset
+test_file: tests/test_memset.c

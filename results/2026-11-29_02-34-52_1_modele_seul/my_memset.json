@@ -1,0 +1,27 @@
+{
+  "function": "my_memset",
+  "started_at": "2026-11-29T02:35:48",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nvoid *my_memset(void *s, int c, size_t n)\n{\n\tunsigned char *ptr = (unsigned char *)s;\n\twhile (n--)\n\t\t*ptr++ = (unsigned char)c;\n\treturn s;\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_memset.c: Error!\nError: SPACE_BEFORE_FUNC    (line:  15, col:   5):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:  17, col:  18):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:  17, col:  24):\tDeclaration and assignation on a single line\nError: NL_AFTER_VAR_DECL    (line:  18, col:   1):\tVariable declarations must be followed by a newline\nError: RETURN_PARENTHESIS   (line:  20, col:  12):\tReturn value must be in parenthesis\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 3 (`SPACE_BEFORE_FUNC`) : espace avant le nom de la fonction → tabulation.\n- Ligne 5 (`SPACE_REPLACE_TAB`) : espace entre le type et le nom de la variable → tabulation.\n- Ligne 5 (`DECL_ASSIGN_LINE`) : déclaration et affectation sur la même ligne → déclarer `size_t\ti;` puis écrire `i = 0;` après la ligne vide qui suit les déclarations.\n- Ligne 6 (`NL_AFTER_VAR_DECL`) : une ligne vide après les déclarations.\n- Ligne 8 (`RETURN_PARENTHESIS`) : `return (x);` → `return x;`.\n\nSortie brute de la norminette :\n```\nError: SPACE_BEFORE_FUNC    (line:   3, col:   5):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:   5, col:  18):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:   5, col:  24):\tDeclaration and assignation on a single line\nError: NL_AFTER_VAR_DECL    (line:   6, col:   1):\tVariable declarations must be followed by a newline\nError: RETURN_PARENTHESIS   (line:   8, col:  12):\tReturn value must be in parenthesis\n```"
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅",
+        "feedback": null
+      },
+      "duration": 4.2
+    }
+  ]
+}

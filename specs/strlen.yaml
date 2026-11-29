@@ -1,0 +1,11 @@
+name: my_strlen
+prototype: "size_t my_strlen(const char *s);"
+description: >
+  Calcule la longueur de la chaîne s, c'est-à-dire le nombre de caractères
+  qui précèdent le caractère nul de fin ('\0'). Le '\0' n'est pas compté.
+  La chaîne n'est pas modifiée. Le comportement avec s == NULL est indéfini,
+  comme dans la libc : il n'a pas à être géré.
+includes: [stddef.h]
+allowed_functions: []
+reference: strlen
+test_file: tests/test_strlen.c

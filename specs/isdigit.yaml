@@ -1,0 +1,10 @@
+name: my_isdigit
+prototype: "int my_isdigit(int c);"
+description: >
+  Renvoie une valeur non nulle si c est un chiffre (de '0' à '9'), 0 sinon.
+  c est soit EOF (-1), soit une valeur représentable en unsigned char
+  (de 0 à 255) : les autres valeurs sont un comportement indéfini.
+includes: []
+allowed_functions: []
+reference: isdigit
+test_file: tests/test_isdigit.c

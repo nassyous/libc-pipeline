@@ -1,0 +1,11 @@
+name: my_memcpy
+prototype: "void *my_memcpy(void *dest, const void *src, size_t n);"
+description: >
+  Copie n octets de la zone src vers la zone dest, sans s'arrêter aux '\0'.
+  Renvoie dest. Si n vaut 0, rien n'est copié. Les zones ne se chevauchent pas :
+  le chevauchement est un comportement indéfini et n'a pas à être géré
+  (c'est le rôle de memmove).
+includes: [stddef.h]
+allowed_functions: []
+reference: memcpy
+test_file: tests/test_memcpy.c

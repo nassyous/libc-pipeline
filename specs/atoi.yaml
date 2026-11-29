@@ -1,0 +1,13 @@
+name: my_atoi
+prototype: "int my_atoi(const char *nptr);"
+description: >
+  Convertit le début de la chaîne nptr en int. Ignore d'abord les espaces
+  (' ', '\t', '\n', '\v', '\f', '\r'), accepte ensuite un seul signe '+' ou '-'
+  optionnel, puis lit les chiffres jusqu'au premier caractère qui n'en est pas
+  un. Renvoie 0 si aucun chiffre n'est lu. Un résultat qui dépasse les limites
+  d'un int est un comportement indéfini et n'a pas à être géré, de même que
+  nptr == NULL.
+includes: []
+allowed_functions: []
+reference: atoi
+test_file: tests/test_atoi.c

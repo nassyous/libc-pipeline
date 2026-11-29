@@ -1,0 +1,27 @@
+{
+  "function": "my_memmove",
+  "started_at": "2026-11-29T02:35:42",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nvoid *my_memmove(void *dest, const void *src, size_t n)\n{\n\tif (dest == src || n == 0)\n\t\treturn (dest);\n\tif (dest < src)\n\t{\n\t\twhile (n--)\n\t\t\t*(char *)(dest + n) = *(char *)(src + n);\n\t}\n\telse\n\t{\n\t\twhile (n--)\n\t\t\t*(char *)(dest + n) = *(char *)(src + n);\n\t}\n\treturn (dest);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_memmove.c: Error!\nError: SPACE_BEFORE_FUNC    (line:  15, col:   5):\tFound space when expecting tab before function name\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 3 (`SPACE_BEFORE_FUNC`) : espace avant le nom de la fonction → tabulation.\n\nSortie brute de la norminette :\n```\nError: SPACE_BEFORE_FUNC    (line:   3, col:   5):\tFound space when expecting tab before function name\n```"
+      },
+      "tests": {
+        "passed": false,
+        "stage": "tests",
+        "raw_output": "[SUCCESS] test 0 ✅\n[FAIL] test 1 ❌ : dest=buf+0 src=buf+2 n=8 buf=\"0123456789abcdef\" : expected=\"2345678989abcdef\" got=\"8989898989abcdef\"\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[FAIL] fuzz 4 ❌ : dest=buf+5 src=buf+8 n=21 : contenu différent\n[FAIL] fuzz 5 ❌ : dest=buf+2 src=buf+4 n=14 : contenu différent\n[FAIL] fuzz 7 ❌ : dest=buf+0 src=buf+1 n=9 : contenu différent\n[FAIL] fuzz 10 ❌ : dest=buf+17 src=buf+19 n=8 : contenu différent\n[FAIL] fuzz 12 ❌ : dest=buf+8 src=buf+9 n=5 : contenu différent",
+        "feedback": "## Erreurs de test (étape : tests)\n\nCause : La boucle de copie dans le cas où `dest` est après `src` est inversée, ce qui cause une copie inverse plutôt que la copie normale.\n\nCorrection : Inverser la boucle de copie pour le cas où `dest` est après `src`.\n\n```c\nif (dest < src)\n{\n    while (n--)\n        *(char *)(dest + n) = *(char *)(src + n);\n}\nelse\n{\n    while (n--)\n        *(char *)(dest + n) = *(char *)(src + n);\n}\n```\n\nSortie brute :\n```\n[SUCCESS] test 0 ✅\n[FAIL] test 1 ❌ : dest=buf+0 src=buf+2 n=8 buf=\"0123456789abcdef\" : expected=\"2345678989abcdef\" got=\"8989898989abcdef\"\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[FAIL] fuzz 4 ❌ : dest=buf+5 src=buf+8 n=21 : contenu différent\n[FAIL] fuzz 5 ❌ : dest=buf+2 src=buf+4 n=14 : contenu différent\n[FAIL] fuzz 7 ❌ : dest=buf+0 src=buf+1 n=9 : contenu différent\n[FAIL] fuzz 10 ❌ : dest=buf+17 src=buf+19 n=8 : contenu différent\n[FAIL] fuzz 12 ❌ : dest=buf+8 src=buf+9 n=5 : contenu différent\n```"
+      },
+      "duration": 5.6
+    }
+  ]
+}

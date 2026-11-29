@@ -1,0 +1,27 @@
+{
+  "function": "my_strdup",
+  "started_at": "2026-11-29T02:35:54",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stdlib.h>\n\nchar\t*my_strdup(const char *s)\n{\n\tsize_t\tlen;\n\tchar\t*copy;\n\n\tif (s == NULL)\n\t\treturn (NULL);\n\tlen = 0;\n\twhile (s[len] != '\\0')\n\t\tlen++;\n\tcopy = (char *)malloc((len + 1) * sizeof(char));\n\tif (copy == NULL)\n\t\treturn (NULL);\n\tcopy[len] = '\\0';\n\twhile (len > 0)\n\t{\n\t\tlen--;\n\t\tcopy[len] = s[len];\n\t}\n\treturn (copy);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_strdup.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅",
+        "feedback": null
+      },
+      "duration": 2.5
+    }
+  ]
+}

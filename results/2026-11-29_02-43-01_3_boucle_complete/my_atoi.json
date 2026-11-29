@@ -1,0 +1,96 @@
+{
+  "function": "my_atoi",
+  "started_at": "2026-11-29T02:43:01",
+  "max_attempts": 5,
+  "format": true,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "int\tmy_atoi(const char *nptr)\n{\n\tint\tsign;\n\tint\tresult;\n\n\tsign = 1;\n\tresult = 0;\n\twhile (*nptr == ' ' || *nptr == '\\t' || *nptr == '\\n' || *nptr == '\\v'\n\t\t|| *nptr == '\\f' || *nptr == '\\r')\n\t\tnptr++;\n\tif (*nptr == '-' || *nptr == '+')\n\t{\n\t\tif (*nptr == '-')\n\t\t\tsign = -1;\n\t\tnptr++;\n\t}\n\twhile (*nptr >= '0' && *nptr <= '9')\n\t{\n\t\tresult = result * 10 + (*nptr - '0');\n\t\tnptr++;\n\t}\n\treturn (result * sign);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_atoi.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": false,
+        "stage": "tests",
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:31:10: runtime error: signed integer overflow: 2147483640 + 8 cannot be represented in type 'int'",
+        "feedback": "## Erreurs de test (étape : tests)\n\nCause : La fonction `my_atoi` ne gère pas correctement les overflow des entiers. Lorsque la valeur dépasse `INT_MAX` ou `INT_MIN`, le résultat est incorrect.\n\nCorrection : Ajouter une vérification pour éviter les overflow.\n\nSortie brute :\n```\n[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\nmy_atoi.c:19:10: runtime error: signed integer overflow: 2147483640 + 8 cannot be represented in type 'int'\n```"
+      },
+      "temperature": 0.2,
+      "duration": 6.4
+    },
+    {
+      "attempt": 2,
+      "code": "int\tmy_atoi(const char *nptr)\n{\n\tint\tsign;\n\tint\tresult;\n\n\tsign = 1;\n\tresult = 0;\n\twhile (*nptr == ' ' || *nptr == '\\t' || *nptr == '\\n' || *nptr == '\\v'\n\t\t|| *nptr == '\\f' || *nptr == '\\r')\n\t\tnptr++;\n\tif (*nptr == '-' || *nptr == '+')\n\t{\n\t\tif (*nptr == '-')\n\t\t\tsign = -1;\n\t\tnptr++;\n\t}\n\twhile (*nptr >= '0' && *nptr <= '9')\n\t{\n\t\tif (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n\t\t\t\t\t- '0') > INT_MAX % 10))\n\t\t\treturn ((sign == 1) ? INT_MAX : INT_MIN);\n\t\tresult = result * 10 + (*nptr - '0');\n\t\tnptr++;\n\t}\n\treturn (result * sign);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_atoi.c: Error!\nError: TERNARY_FBIDDEN      (line:  33, col:  33):\tTernaries are forbidden\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 21 (`TERNARY_FBIDDEN`) : Ternaires sont interdits → Utiliser une instruction `if`/`else`.\n\nSortie brute de la norminette :\n```\nError: TERNARY_FBIDDEN      (line:  21, col:  33):\tTernaries are forbidden\n```"
+      },
+      "tests": {
+        "passed": false,
+        "stage": "compile",
+        "raw_output": "/home/nass/projects/libc-pipeline/workspace/my_atoi.c: In function ‘my_atoi’:\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:31:30: error: ‘INT_MAX’ undeclared (first use in this function)\n   31 |                 if (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n      |                              ^~~~~~~\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:1:1: note: ‘INT_MAX’ is defined in header ‘<limits.h>’; this is probably fixable by adding ‘#include <limits.h>’\n  +++ |+#include <limits.h>\n    1 | /* ************************************************************************** */\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:31:30: note: each undeclared identifier is reported only once for each function it appears in\n   31 |                 if (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n      |                              ^~~~~~~\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:33:57: error: ‘INT_MIN’ undeclared (first use in this function)\n   33 |                         return ((sign == 1) ? INT_MAX : INT_MIN);\n      |                                                         ^~~~~~~\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:33:57: note: ‘INT_MIN’ is defined in header ‘<limits.h>’; this is probably fixable by adding ‘#include <limits.h>’",
+        "feedback": "## Erreurs de test (étape : compile)\n\nCause : La fonction `my_atoi` utilise les constantes `INT_MAX` et `INT_MIN` sans les inclure dans le fichier source.\n\nCorrection : Ajoutez l'inclusion du header `<limits.h>` en haut du fichier `my_atoi.c`.\n\nSortie brute :\n```\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c: In function ‘my_atoi’:\nmy_atoi.c:19:30: error: ‘INT_MAX’ undeclared (first use in this function)\n   31 |                 if (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n      |                              ^~~~~~~\nmy_atoi.c:-11:1: note: ‘INT_MAX’ is defined in header ‘<limits.h>’; this is probably fixable by adding ‘#include <limits.h>’\n  +++ |+#include <limits.h>\n    1 | /* ************************************************************************** */\nmy_atoi.c:19:30: note: each undeclared identifier is reported only once for each function it appears in\n   31 |                 if (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n      |                              ^~~~~~~\nmy_atoi.c:21:57: error: ‘INT_MIN’ undeclared (first use in this function)\n   33 |                         return ((sign == 1) ? INT_MAX : INT_MIN);\n      |                                                         ^~~~~~~\nmy_atoi.c:21:57: note: ‘INT_MIN’ is defined in header ‘<limits.h>’; this is probably fixable by adding ‘#include <limits.h>’\n```"
+      },
+      "temperature": 0.2,
+      "duration": 7.1
+    },
+    {
+      "attempt": 3,
+      "code": "#include <limits.h>\n\nint\tmy_atoi(const char *nptr)\n{\n\tint\tsign;\n\tint\tresult;\n\n\tsign = 1;\n\tresult = 0;\n\twhile (*nptr == ' ' || *nptr == '\\t' || *nptr == '\\n' || *nptr == '\\v'\n\t\t|| *nptr == '\\f' || *nptr == '\\r')\n\t\tnptr++;\n\tif (*nptr == '-' || *nptr == '+')\n\t{\n\t\tif (*nptr == '-')\n\t\t\tsign = -1;\n\t\tnptr++;\n\t}\n\twhile (*nptr >= '0' && *nptr <= '9')\n\t{\n\t\tif (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n\t\t\t\t\t- '0') > INT_MAX % 10))\n\t\t{\n\t\t\tif (sign == 1)\n\t\t\t\treturn (INT_MAX);\n\t\t\telse\n\t\t\t\treturn (INT_MIN);\n\t\t}\n\t\tresult = result * 10 + (*nptr - '0');\n\t\tnptr++;\n\t}\n\treturn (result * sign);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_atoi.c: Error!\nError: TOO_MANY_LINES       (line:  45, col:   1):\tFunction has more than 25 lines\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 33 (`TOO_MANY_LINES`) : La fonction a plus de 25 lignes. Réduire le nombre de lignes en simplifiant le code.\n\nSortie brute de la norminette :\n```\nError: TOO_MANY_LINES       (line:  33, col:   1):\tFunction has more than 25 lines\n```"
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\n[SUCCESS] test 14 ✅\n[SUCCESS] fuzz : 1000 entrées aléatoires ✅",
+        "feedback": null
+      },
+      "temperature": 0.2,
+      "duration": 6.4
+    },
+    {
+      "attempt": 4,
+      "code": "#include <limits.h>\n\nint\tmy_atoi(const char *nptr)\n{\n\tint\tsign;\n\tint\tresult;\n\n\tsign = 1;\n\tresult = 0;\n\twhile (*nptr == ' ' || *nptr == '\\t' || *nptr == '\\n' || *nptr == '\\v'\n\t\t|| *nptr == '\\f' || *nptr == '\\r')\n\t\tnptr++;\n\tif (*nptr == '-' || *nptr == '+')\n\t{\n\t\tif (*nptr == '-')\n\t\t\tsign = -1;\n\t\tnptr++;\n\t}\n\twhile (*nptr >= '0' && *nptr <= '9')\n\t{\n\t\tif (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n\t\t\t\t\t- '0') > INT_MAX % 10))\n\t\t{\n\t\t\treturn ((sign == 1) ? INT_MAX : INT_MIN);\n\t\t}\n\t\tresult = result * 10 + (*nptr - '0');\n\t\tnptr++;\n\t}\n\treturn (result * sign);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_atoi.c: Error!\nError: TERNARY_FBIDDEN      (line:  36, col:  33):\tTernaries are forbidden\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 24 (`TERNARY_FBIDDEN`) : Ternaires sont interdits → Utiliser `if`/`else`.\n\nSortie brute de la norminette :\n```\nError: TERNARY_FBIDDEN      (line:  24, col:  33):\tTernaries are forbidden\n```"
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\n[SUCCESS] test 14 ✅\n[SUCCESS] fuzz : 1000 entrées aléatoires ✅",
+        "feedback": null
+      },
+      "temperature": 0.2,
+      "duration": 5.9
+    },
+    {
+      "attempt": 5,
+      "code": "#include <limits.h>\n\nint\tmy_atoi(const char *nptr)\n{\n\tint\tsign;\n\tint\tresult;\n\n\tsign = 1;\n\tresult = 0;\n\twhile (*nptr == ' ' || *nptr == '\\t' || *nptr == '\\n' || *nptr == '\\v'\n\t\t|| *nptr == '\\f' || *nptr == '\\r')\n\t\tnptr++;\n\tif (*nptr == '-' || *nptr == '+')\n\t{\n\t\tif (*nptr == '-')\n\t\t\tsign = -1;\n\t\tnptr++;\n\t}\n\twhile (*nptr >= '0' && *nptr <= '9')\n\t{\n\t\tif (result > INT_MAX / 10 || (result == INT_MAX / 10 && (*nptr\n\t\t\t\t\t- '0') > INT_MAX % 10))\n\t\t{\n\t\t\tif (sign == 1)\n\t\t\t{\n\t\t\t\tresult = INT_MAX;\n\t\t\t\tbreak ;\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tresult = INT_MIN;\n\t\t\t\tbreak ;\n\t\t\t}\n\t\t}\n\t\tresult = result * 10 + (*nptr - '0');\n\t\tnptr++;\n\t}\n\treturn (result * sign);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_atoi.c: Error!\nError: TOO_MANY_LINES       (line:  51, col:   1):\tFunction has more than 25 lines\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 39 (`TOO_MANY_LINES`) : La fonction a plus de 25 lignes. Réduire le nombre de lignes en combinant les instructions ou en utilisant des fonctions auxiliaires.\n\nSortie brute de la norminette :\n```\nError: TOO_MANY_LINES       (line:  39, col:   1):\tFunction has more than 25 lines\n```"
+      },
+      "tests": {
+        "passed": false,
+        "stage": "tests",
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\n/home/nass/projects/libc-pipeline/workspace/my_atoi.c:50:17: runtime error: signed integer overflow: -2147483648 * -1 cannot be represented in type 'int'",
+        "feedback": "## Erreurs de test (étape : tests)\n\nCause : La fonction `my_atoi` ne gère pas correctement le cas où le résultat dépasse `INT_MAX` ou `INT_MIN` lorsqu'elle est multiplié par le signe.\n\nCorrection : Ajouter une vérification pour éviter le dépassement de capacité avant de multiplier le résultat par le signe.\n\nSortie brute :\n```\n[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅\n[SUCCESS] test 8 ✅\n[SUCCESS] test 9 ✅\n[SUCCESS] test 10 ✅\n[SUCCESS] test 11 ✅\n[SUCCESS] test 12 ✅\n[SUCCESS] test 13 ✅\nmy_atoi.c:38:17: runtime error: signed integer overflow: -2147483648 * -1 cannot be represented in type 'int'\n```"
+      },
+      "temperature": 0.2,
+      "duration": 8.9
+    }
+  ]
+}

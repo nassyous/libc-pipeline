@@ -1,0 +1,28 @@
+{
+  "function": "my_memset",
+  "started_at": "2026-11-29T02:44:14",
+  "max_attempts": 5,
+  "format": true,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nvoid\t*my_memset(void *s, int c, size_t n)\n{\n\tunsigned char\t*ptr;\n\tunsigned char\tbyte;\n\n\tptr = (unsigned char *)s;\n\tbyte = (unsigned char)c;\n\twhile (n--)\n\t\t*ptr++ = byte;\n\treturn (s);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_memset.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅",
+        "feedback": null
+      },
+      "temperature": 0.2,
+      "duration": 1.7
+    }
+  ]
+}

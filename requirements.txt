@@ -1,0 +1,12 @@
+# LLM local (client Python pour le serveur Ollama)
+ollama>=0.4
+
+# Agent 2 : vérification de la norme 42
+norminette>=3.3
+c-formatter-42>=0.2.8
+
+# Lecture des specs et de la config
+pyyaml>=6.0
+
+# Tests des outils du pipeline
+pytest>=8.0

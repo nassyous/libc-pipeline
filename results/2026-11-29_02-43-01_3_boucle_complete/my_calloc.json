@@ -1,0 +1,45 @@
+{
+  "function": "my_calloc",
+  "started_at": "2026-11-29T02:43:36",
+  "max_attempts": 5,
+  "format": true,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stdint.h>\n#include <stdlib.h>\n\nvoid\t*my_calloc(size_t nmemb, size_t size)\n{\n\tsize_t\ttotal_size;\n\tvoid\t*ptr;\n\n\tif (nmemb == 0 || size == 0)\n\t\treturn (malloc(0));\n\ttotal_size = nmemb * size;\n\tif (total_size / nmemb != size)\n\t\treturn (NULL);\n\tptr = malloc(total_size);\n\tif (ptr == NULL)\n\t\treturn (NULL);\n\tfor (size_t i = 0; i < total_size; i++)\n\t\t((char *)ptr)[i] = 0;\n\treturn (ptr);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_calloc.c: Error!\nError: FORBIDDEN_CS         (line:  29, col:   5):\tForbidden control structure\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 17 (`FORBIDDEN_CS`) : `for` interdit → remplacer par `while` :\n\nSortie brute de la norminette :\n```\nError: FORBIDDEN_CS         (line:  17, col:   5):\tForbidden control structure\n```"
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅",
+        "feedback": null
+      },
+      "temperature": 0.2,
+      "duration": 4.6
+    },
+    {
+      "attempt": 2,
+      "code": "#include <stdint.h>\n#include <stdlib.h>\n\nvoid\t*my_calloc(size_t nmemb, size_t size)\n{\n\tsize_t\ttotal_size;\n\tvoid\t*ptr;\n\tsize_t\ti;\n\n\tif (nmemb == 0 || size == 0)\n\t\treturn (malloc(0));\n\ttotal_size = nmemb * size;\n\tif (total_size / nmemb != size)\n\t\treturn (NULL);\n\tptr = malloc(total_size);\n\tif (ptr == NULL)\n\t\treturn (NULL);\n\ti = 0;\n\twhile (i < total_size)\n\t{\n\t\t((char *)ptr)[i] = 0;\n\t\ti++;\n\t}\n\treturn (ptr);\n}\n",
+      "norm": {
+        "passed": true,
+        "raw_output": "my_calloc.c: OK!\n",
+        "feedback": null
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅",
+        "feedback": null
+      },
+      "temperature": 0.2,
+      "duration": 3.2
+    }
+  ]
+}

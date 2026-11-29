@@ -1,0 +1,27 @@
+{
+  "function": "my_strlen",
+  "started_at": "2026-11-29T02:36:03",
+  "max_attempts": 1,
+  "format": false,
+  "model": "qwen2.5-coder:7b",
+  "seed": 42,
+  "passed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": "#include <stddef.h>\n\nsize_t my_strlen(const char *s)\n{\n\tsize_t len = 0;\n\n\twhile (*s != '\\0')\n\t{\n\t\tlen++;\n\t\ts++;\n\t}\n\treturn (len);\n}\n",
+      "norm": {
+        "passed": false,
+        "raw_output": "my_strlen.c: Error!\nError: SPACE_BEFORE_FUNC    (line:  15, col:   7):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:  17, col:  11):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:  17, col:  16):\tDeclaration and assignation on a single line\n",
+        "feedback": "## Erreurs de norme\n\n- Ligne 3 (`SPACE_BEFORE_FUNC`) : espace avant le nom de la fonction → tabulation.\n- Ligne 5 (`SPACE_REPLACE_TAB`) : espace entre le type et le nom de la variable → tabulation.\n- Ligne 5 (`DECL_ASSIGN_LINE`) : déclaration et affectation sur la même ligne → déclarer `size_t\ti;` puis écrire `i = 0;` après la ligne vide qui suit les déclarations.\n\nSortie brute de la norminette :\n```\nError: SPACE_BEFORE_FUNC    (line:   3, col:   7):\tFound space when expecting tab before function name\nError: SPACE_REPLACE_TAB    (line:   5, col:  11):\tFound space when expecting tab\nError: DECL_ASSIGN_LINE     (line:   5, col:  16):\tDeclaration and assignation on a single line\n```"
+      },
+      "tests": {
+        "passed": true,
+        "stage": null,
+        "raw_output": "[SUCCESS] test 0 ✅\n[SUCCESS] test 1 ✅\n[SUCCESS] test 2 ✅\n[SUCCESS] test 3 ✅\n[SUCCESS] test 4 ✅\n[SUCCESS] test 5 ✅\n[SUCCESS] test 6 ✅\n[SUCCESS] test 7 ✅",
+        "feedback": null
+      },
+      "duration": 3.1
+    }
+  ]
+}

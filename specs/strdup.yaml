@@ -1,0 +1,11 @@
+name: my_strdup
+prototype: "char *my_strdup(const char *s);"
+description: >
+  Renvoie un pointeur sur une nouvelle chaîne allouée avec malloc, copie de s
+  ('\0' final compris). Renvoie NULL si l'allocation échoue. La mémoire
+  renvoyée doit pouvoir être libérée avec free.
+  Le comportement avec s == NULL est indéfini et n'a pas à être géré.
+includes: [stdlib.h]
+allowed_functions: [malloc]
+reference: strdup
+test_file: tests/test_strdup.c
